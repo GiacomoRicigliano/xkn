@@ -83,6 +83,9 @@ def scaled_upper_gamma_vec(s: float, z: np.ndarray) -> np.ndarray:
     z = np.asarray(z, dtype=float)
     out = np.empty_like(z)
 
+    if s == 0.5:
+        return _pi**0.5 * np.exp(z)
+
     S         = s - 1
     cos_pi_s  = _cos(_pi * s)
     cos_pi_S1 = _cos(_pi * (s + 1))

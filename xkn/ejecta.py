@@ -99,6 +99,7 @@ class Ejecta(object):
         else:
             # define the total bolometric luminosity as the sum of the different single luminosities
             self.lum_bol_raw = np.sum(self.lum_bol_raw, axis=0)
+            # TODO: check if there is a factor 2 missing (forward and backward hemispheres)
             # define bolometric luminosity consistent with magnitudes in case radius_photo drops to zero
             self.lum_photo = np.where(self.radius_photo > 0, self.lum_bol_raw, 0)
             self.lum_bol = np.copy(self.lum_photo)

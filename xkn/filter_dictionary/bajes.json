@@ -71,16 +71,16 @@
             "fake"
         ]
     },
-    "235": {
+    "600": {
         "band": [
             "W"
         ],
         "filename": [
             "W.txt"
         ],
-        "lambda": 235e-9,
+        "lambda": 600e-9,
         "lambdas": [
-            235e-9
+            600e-9
         ],
         "name": [
             "W"
