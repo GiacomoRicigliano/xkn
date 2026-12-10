@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0] - 2026-12-10
+
+### Added/Changed
+
+* optimized upper incomplete Gamma function
+* removed interpolation for upper incomplete Gamma function
+
 ## [0.3.2] - 2026-06-11
 
 ### Added/Changed

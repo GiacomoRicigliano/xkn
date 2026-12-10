@@ -2,6 +2,13 @@ import numpy as np
 import sys
 from scipy.interpolate import RegularGridInterpolator, interp1d
 
+def func_wu_opacities(ye, kappa_min=1, kappa_up=9):
+    kappa = kappa_min + kappa_up / (1 + (4 * ye)** 12)
+    return kappa
+
+def func_wu_opacities_invert(kappa, kappa_min=1, kappa_up=9):
+    ye = ((kappa_min + kappa_up - kappa) / (kappa - kappa_min))**(1/12)/4
+    return ye
 
 class Kappa2Ye(object):
 
@@ -9,6 +16,9 @@ class Kappa2Ye(object):
         if ye_k_dep == "TH":
             self.f_ye2k = func_interp_tanaka()
             self.f_k2ye = func_interp_tanaka_invert()
+        elif ye_k_dep == "Wu":
+            self.f_ye2k = func_wu_opacities
+            self.f_k2ye = func_wu_opacities_invert
         else:
             sys.exit(
                 "Wrong input name for ye-k dependence\n"
