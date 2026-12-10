@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="xkn",
-    version="0.3.2",
+    version="1.0.0",
     author="Giacomo Ricigliano",
     author_email="giacomo.ricigliano@gmail.com",
     description="Semi-analytic KN framework",
